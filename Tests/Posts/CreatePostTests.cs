@@ -18,11 +18,13 @@ public class CreatePostTests : ApiTestBase
             Body = "Test body"
         };
 
+
+
         var response = await Client.CreatePostAsync(input);
         var text = await response.Content.ReadAsStringAsync();
-
+//print
         TestContext.WriteLine(text);
-
+//validation
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Created));
 
         var output = JsonPlaceholderClient.ParsePost(text);
